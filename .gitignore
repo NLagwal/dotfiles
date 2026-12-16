@@ -8,3 +8,4 @@
 .config/mpd/state
 .config/mpd/sticker.sql
 .config/mpd/socket
+.config/zsh/secrets.zsh
