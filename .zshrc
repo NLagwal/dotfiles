@@ -5,7 +5,7 @@ zstyle ':completion:*' group-name ''
 zstyle ':completion:*' list-colors ''
 zstyle ':completion:*' menu select=1
 zstyle ':completion:*' select-prompt %SScrolling active: current selection at %p%s
-zstyle :compinstall filename '/home/legit/.zshrc'
+zstyle :compinstall filename '/home/lag/.zshrc'
 
 autoload -Uz compinit
 compinit
@@ -29,18 +29,11 @@ zstyle ':vcs_info:*' enable git
 
 # Gentoo-specific options
 if [[ -f /etc/gentoo-release ]]; then
-    # Colored output for emerge
+    # Colored output for emerge (candy FEATURES is set in make.conf)
     alias emerge='emerge --color=y'
-    
-    # Set EPREFIX for Prefix Portage
-    export EPREFIX="$HOME/gentoo"
-    
-    # Add Gentoo scripts to PATH
-    export PATH="$PATH:/usr/share/gentoo-functions"
 fi
 
 # Better color scheme
-export LSCOLORS="ExGxFxDxCxDxDxhbhdacEx"
 alias ls='ls --color=auto'
 alias grep='grep --color=auto'
 alias egrep='egrep --color=auto'
@@ -85,15 +78,9 @@ export NVM_DIR="$HOME/.nvm"
 [ -s "$NVM_DIR/nvm.sh" ] && \. "$NVM_DIR/nvm.sh"  # This loads nvm
 [ -s "$NVM_DIR/bash_completion" ] && \. "$NVM_DIR/bash_completion"  # This loads nvm bash_completion
 
-# Add this to your ~/.bashrc or ~/.zshrc:
 export PKG_CONFIG_PATH="/usr/local/lib64/pkgconfig:$PKG_CONFIG_PATH"
 export LD_LIBRARY_PATH="/usr/local/lib64:$LD_LIBRARY_PATH"
 export LIBRARY_PATH="/usr/local/lib64:$LIBRARY_PATH"
 export CPATH="/usr/local/include:$CPATH"
 
-# Add these to your shell's rc file (~/.bashrc or ~/.zshrc) to make them permanent
-echo 'export PKG_CONFIG_PATH="/usr/local/lib64/pkgconfig:$PKG_CONFIG_PATH"' >> ~/.bashrc
-echo 'export LD_LIBRARY_PATH="/usr/local/lib64:$LD_LIBRARY_PATH"' >> ~/.bashrc
-echo 'export LIBRARY_PATH="/usr/local/lib64:$LIBRARY_PATH"' >> ~/.bashrc
-echo 'export CPATH="/usr/local/include:$CPATH"' >> ~/.bashrc
 

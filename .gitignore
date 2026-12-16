@@ -1,0 +1,10 @@
+# runtime state, never track
+*.log
+*.bak
+*~
+.config/.histfile
+.config/mpd/database
+.config/mpd/bindings
+.config/mpd/state
+.config/mpd/sticker.sql
+.config/mpd/socket
