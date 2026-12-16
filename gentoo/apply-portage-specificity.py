@@ -24,6 +24,7 @@ Covers:
 from __future__ import annotations
 
 import argparse
+import re
 import shutil
 from pathlib import Path
 
@@ -151,13 +152,15 @@ def main() -> None:
         changed,
         'make.conf: L10N without hi',
     )
-    sub_if_changed(
-        mc,
-        'PORTAGE_SCHEDULING_POLICY="idle"',
-        'PORTAGE_SCHEDULING_POLICY="best-effort"',
-        changed,
-        "make.conf: PORTAGE_SCHEDULING_POLICY=best-effort",
-    )
+    mc_text = read(mc)
+    pol = 'PORTAGE_SCHEDULING_POLICY="other"'
+    if pol not in mc_text:
+        if re.search(r"^PORTAGE_SCHEDULING_POLICY=.*$", mc_text, re.M):
+            new_mc = re.sub(r"^PORTAGE_SCHEDULING_POLICY=.*$", pol, mc_text, flags=re.M)
+        else:
+            new_mc = mc_text + "\n" + pol + "\n"
+        if write_if_changed(mc, new_mc):
+            changed.append('make.conf: PORTAGE_SCHEDULING_POLICY="other" (best-effort is invalid)')
 
     # ---------------------------------------------------------------- Batch 3
     mem_profiles = {
@@ -195,23 +198,31 @@ def main() -> None:
         if write_if_changed(build_env, new + "\n" if new else ""):
             changed.append("package.env/build: dropped dead librewolf entry")
 
-    librewolf_repo = args.repos_root / "librewolf"
-    librewolf_installed = False
+    repos_conf = read(root / "repos.conf/eselect-repo.conf") + "".join(
+        f.read_text() for f in (root / "repos.conf").glob("*.conf")
+    )
+    installed_repos: set[str] = set()
     for repo_file in Path("/var/db/pkg").glob("*/*/repository"):
         try:
-            if "librewolf" in repo_file.read_text():
-                librewolf_installed = True
-                break
+            installed_repos.add(repo_file.read_text().strip())
         except OSError:
             continue
-    if librewolf_repo.exists() and not librewolf_installed:
+    world_text = read(Path("/var/lib/portage/world"))
+    for name in ("librewolf", "another-brave-overlay", "gentoo-zh"):
+        repo_dir = args.repos_root / name
+        if not repo_dir.exists():
+            continue
+        if (
+            name in installed_repos
+            or f"::{name}" in world_text
+            or re.search(rf"^\[{re.escape(name)}\]", repos_conf, re.M)
+        ):
+            continue
         try:
-            shutil.rmtree(librewolf_repo)
-            changed.append(f"removed stale overlay {librewolf_repo}")
+            shutil.rmtree(repo_dir)
+            changed.append(f"removed stale unconfigured overlay {repo_dir}")
         except OSError as exc:
-            changed.append(f"WARNING: could not remove {librewolf_repo}: {exc}")
-    elif librewolf_repo.exists() and librewolf_installed:
-        changed.append("WARNING: ::librewolf repo kept - packages from it are installed")
+            changed.append(f"WARNING: could not remove {repo_dir}: {exc}")
 
     # ---------------------------------------------------------------- Batch 5
     # mangohud typo
@@ -243,6 +254,17 @@ def main() -> None:
         changed,
         "package.use/lua: unpinned dev-lua/lgi",
     )
+    # gtkmm:3 requires gtk+3[X=] - global X is on, so dev-cpp/gtkmm -X breaks the
+    # dependency graph (REQUIRED_USE/`X=` mismatch with x11-libs/gtk+). Let the
+    # profile's global X apply.
+    devcpp = pkguse / "dev-cpp"
+    if devcpp.exists():
+        lines = [ln for ln in devcpp.read_text().splitlines() if ln.strip() != "dev-cpp/gtkmm -X"]
+        if write_if_changed(devcpp, "\n".join(lines) + ("\n" if lines else "")):
+            changed.append("package.use/dev-cpp: dropped 'dev-cpp/gtkmm -X' (must match gtk+ X=)")
+        if not lines:
+            devcpp.unlink()
+
     # xorg-stuff is pure global-X restatement now that wayland-only is gone
     xorg = pkguse / "xorg-stuff"
     if xorg.exists() and not any(

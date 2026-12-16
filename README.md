@@ -5,7 +5,7 @@ Personal configs for Gentoo Linux (systemd, Wayland + X11).
 ## Layout
 
 - `.zshrc` — zsh config (sources `~/.config/zsh/secrets.zsh`, untracked)
-- `.config/` — `foot`, `picom`, `sxhkd`, `pipewire`, `mpd`, `btop`
+- `.config/` — `foot`, `picom`, `sxhkd`, `pipewire/pipewire.conf.d`, `mpd`, `btop`
 - `.gitignore` — excludes runtime state (`*.log`, `*.bak`, mpd database, secrets)
 - `gentoo/` — Gentoo specifics that live outside `$HOME`:
   - `apply-portage-fixes.py` — correctness pass for `/etc/portage`
