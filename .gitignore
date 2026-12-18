@@ -1,6 +1,8 @@
-# runtime state, never track
+# runtime state
 *.log
 *.bak
+*.bak-*
+*_backup
 *~
 .config/.histfile
 .config/mpd/database
@@ -9,12 +11,10 @@
 .config/mpd/sticker.sql
 .config/mpd/socket
 .config/zsh/secrets.zsh
-# safety net: never track portage secrets/state inside the snapshot
+# portage local state
 gentoo/portage/gnupg/
 gentoo/portage/gnupg.bak/
 gentoo/portage/savedconfig/
 gentoo/portage/make.conf.backup
 gentoo/portage/env/rust-bin-stage0.conf
 gentoo/portage/package.env/rust
-*.bak-*
-*_backup

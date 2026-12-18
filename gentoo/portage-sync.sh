@@ -5,8 +5,8 @@
 #   sudo ./gentoo/portage-sync.sh push   # repo snapshot -> live /etc/portage
 #
 # Never touches secrets/state that live outside the config:
-#   gnupg/, gnupg.bak/, savedconfig/, make.conf.backup, and the one-shot
-#   rust-bin stage0 override (env/rust-bin-stage0.conf + package.env/rust).
+#   gnupg/, gnupg.bak/, savedconfig/, make.conf.backup, make.profile,
+#   postsync.d/ and the one-shot rust-bin stage0 override.
 set -eu
 cd "$(dirname "$0")/.."
 SNAP="gentoo/portage"
@@ -14,6 +14,7 @@ LIVE="/etc/portage"
 
 set -- "$@"   # keep shellcheck happy
 EXCLUDES="--exclude=gnupg/ --exclude=gnupg.bak/ --exclude=savedconfig/"
+EXCLUDES="$EXCLUDES --exclude=make.profile --exclude=postsync.d/"
 EXCLUDES="$EXCLUDES --exclude=make.conf.backup"
 EXCLUDES="$EXCLUDES --exclude=env/rust-bin-stage0.conf --exclude=package.env/rust"
 
