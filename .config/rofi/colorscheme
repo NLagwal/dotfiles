@@ -1,0 +1,5 @@
+Element	Background Color	Text/Foreground
+Primary Button	Gradient: #D3273F to #D21F3C	#FDFDFD (Bold)
+Sidebar/Card	#1D1A20	#E6E7E9
+Alert/Warning	#D3273F	#1D1A20 (High Contrast)
+Header Text	Transparent	#FDFDFD

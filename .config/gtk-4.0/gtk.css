@@ -1,0 +1,57 @@
+/* Named colors for GTK 4 and Libadwaita */
+@define-color accent_color #D3273F;
+@define-color accent_bg_color #D3273F;
+@define-color accent_fg_color #ffffff;
+
+@define-color destructive_color #D3273F;
+@define-color destructive_bg_color #D3273F;
+@define-color destructive_fg_color #ffffff;
+
+@define-color success_color #26A65B;
+@define-color success_bg_color #26A65B;
+@define-color success_fg_color #ffffff;
+
+@define-color warning_color #d79921;
+@define-color warning_bg_color #d79921;
+@define-color warning_fg_color #ffffff;
+
+@define-color error_color #D3273F;
+@define-color error_bg_color #D3273F;
+@define-color error_fg_color #ffffff;
+
+@define-color window_bg_color #1D1A20;
+@define-color window_fg_color #E6E7E9;
+
+@define-color view_bg_color #252229;
+@define-color view_fg_color #E6E7E9;
+
+@define-color headerbar_bg_color #131115;
+@define-color headerbar_fg_color #E6E7E9;
+@define-color headerbar_border_color #2E2933;
+@define-color headerbar_backdrop_color #131115;
+
+@define-color card_bg_color #252229;
+@define-color card_fg_color #E6E7E9;
+@define-color card_border_color #2E2933;
+
+@define-color popover_bg_color #252229;
+@define-color popover_fg_color #E6E7E9;
+@define-color popover_border_color #2E2933;
+
+@define-color sidebar_bg_color #17151a;
+@define-color sidebar_fg_color #E6E7E9;
+@define-color sidebar_border_color #2E2933;
+
+/* Classic theme variables for fallback compatibility */
+@define-color theme_bg_color #1D1A20;
+@define-color theme_fg_color #E6E7E9;
+@define-color theme_base_color #252229;
+@define-color theme_text_color #E6E7E9;
+@define-color theme_selected_bg_color #D3273F;
+@define-color theme_selected_fg_color #FFFFFF;
+
+@define-color theme_unfocused_bg_color #1D1A20;
+@define-color theme_unfocused_fg_color #a0a0a2;
+@define-color theme_unfocused_base_color #252229;
+@define-color theme_unfocused_selected_bg_color #8F1D2B;
+@define-color theme_unfocused_selected_fg_color #e6e7e9;

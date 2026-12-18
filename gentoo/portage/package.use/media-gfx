@@ -1,0 +1,6 @@
+media-gfx/nsxiv exif
+media-gfx/gimp aalib heif jpeg2k jpegxl lua mng udev webp -javascript
+media-gfx/freecad addonmgr assembly cam cloud designer fem idf inspection netgen openscad pcl reverse robot spacenav surface points
+media-gfx/inkscape imagemagick jpeg exif sourceview postscript openmp readline
+media-gfx/imagemagick tiff jpeg
+virtual/imagemagick-tools tiff jpeg

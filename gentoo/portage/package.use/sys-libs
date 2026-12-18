@@ -1,0 +1,4 @@
+sys-libs/libcap static-libs
+sys-libs/libsolv conda
+sys-libs/libxcrypt static-libs
+virtual/libcrypt static-libs

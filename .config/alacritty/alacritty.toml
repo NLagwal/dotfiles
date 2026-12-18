@@ -1,0 +1,80 @@
+[window]
+dimensions = { columns = 100, lines = 35 }
+padding = { x = 10, y = 5 }
+dynamic_padding = true
+opacity = 0.9
+blur = true
+decorations = "full"
+
+[scrolling]
+history = 10000
+multiplier = 3
+
+[font]
+normal = { family = "BlexMono Nerd Font Mono", style = "Regular" }
+bold = { family = "BlexMono Nerd Font Mono", style = "Bold" }
+italic = { family = "BlexMono Nerd Font Mono", style = "Italic" }
+bold_italic = { family = "BlexMono Nerd Font Mono", style = "Bold Italic" }
+size = 11.0
+
+[cursor]
+style = { shape = "Block", blinking = "Always" }
+blink_interval = 500
+thickness = 0.15
+
+[colors.primary]
+background = "#0f0e11"
+foreground = "#e0e0e0"
+
+[colors.cursor]
+text = "#0f0e11"
+cursor = "#d3273f"
+
+[colors.selection]
+text = "#e0e0e0"
+background = "#5e1824"
+
+[colors.normal]
+black = "#0f0e11"
+red = "#af1a2d"
+green = "#5f875f"
+yellow = "#af8700"
+blue = "#5f819d"
+magenta = "#8f3f71"
+cyan = "#3f8f8f"
+white = "#a8a8a8"
+
+[colors.bright]
+black = "#302e33"
+red = "#d3273f"
+green = "#8fa876"
+yellow = "#d3a827"
+blue = "#7697a8"
+magenta = "#d3279f"
+cyan = "#27d3cb"
+white = "#fdfdfd"
+
+[bell]
+animation = "EaseOutExpo"
+duration = 0
+
+[selection]
+save_to_clipboard = true
+
+[mouse]
+hide_when_typing = true
+
+[[keyboard.bindings]]
+key = "Back"
+mods = "Control|Shift"
+action = "ResetFontSize"
+
+[[keyboard.bindings]]
+key = "Plus"
+mods = "Control|Shift"
+action = "IncreaseFontSize"
+
+[[keyboard.bindings]]
+key = "Minus"
+mods = "Control|Shift"
+action = "DecreaseFontSize"

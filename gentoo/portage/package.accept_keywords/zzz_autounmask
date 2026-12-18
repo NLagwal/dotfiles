@@ -1,0 +1,4 @@
+# required by metasploit (argument)
+=net-analyzer/metasploit-9999 **
+# required by lenovolegionlinux (argument)
+=sys-firmware/lenovolegionlinux-9999 **

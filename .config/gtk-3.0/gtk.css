@@ -1,0 +1,191 @@
+@import url("resource:///org/gtk/libgtk/theme/Adwaita/gtk-contained-dark.css");
+
+/* -------------------------------------------------------------
+ * Theme Palette overrides from user_colors.json and waybar
+ * ------------------------------------------------------------- */
+@define-color theme_bg_color #1D1A20;
+@define-color theme_fg_color #E6E7E9;
+@define-color theme_base_color #252229;
+@define-color theme_text_color #E6E7E9;
+@define-color theme_selected_bg_color #D3273F;
+@define-color theme_selected_fg_color #FFFFFF;
+
+@define-color theme_unfocused_bg_color #1D1A20;
+@define-color theme_unfocused_fg_color #a0a0a2;
+@define-color theme_unfocused_base_color #252229;
+@define-color theme_unfocused_selected_bg_color #8F1D2B;
+@define-color theme_unfocused_selected_fg_color #e6e7e9;
+
+@define-color tooltip_bg_color #1D1A20;
+@define-color tooltip_fg_color #E6E7E9;
+
+@define-color borders #2E2933;
+@define-color unfocused_borders #242028;
+
+@define-color headerbar_bg_color #131115;
+@define-color headerbar_fg_color #E6E7E9;
+
+@define-color warning_color #d79921;
+@define-color error_color #D3273F;
+@define-color success_color #26A65B;
+
+/* Custom widget styling */
+
+/* Window and global backgrounds */
+window,
+.background {
+    background-color: @theme_bg_color;
+    color: @theme_fg_color;
+}
+
+/* Base widgets like text entries, lists, icons, views */
+.view,
+iconview,
+textview,
+entry {
+    background-color: @theme_base_color;
+    color: @theme_text_color;
+}
+
+/* Headerbars and titlebars */
+headerbar,
+.titlebar {
+    background-color: @headerbar_bg_color;
+    color: @headerbar_fg_color;
+    border-color: @borders;
+    box-shadow: none;
+}
+
+/* Headerbar buttons */
+headerbar button {
+    background-color: #1D1A20;
+    border-color: @borders;
+    color: @theme_fg_color;
+}
+
+headerbar button:hover {
+    background-color: #2E2933;
+}
+
+headerbar button:checked,
+headerbar button:active {
+    background-color: @theme_selected_bg_color;
+    color: @theme_selected_fg_color;
+}
+
+/* Sidebar styling */
+.sidebar,
+stacksidebar,
+list {
+    background-color: #17151a; /* slightly darker sidebar */
+    color: @theme_fg_color;
+}
+
+/* Selection and Hover states */
+*:selected {
+    background-color: @theme_selected_bg_color;
+    color: @theme_selected_fg_color;
+}
+
+*:hover {
+    transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+/* Buttons styling */
+button {
+    background-color: #2c2830;
+    color: @theme_fg_color;
+    border: 1px solid @borders;
+    border-radius: 4px;
+    padding: 4px 8px;
+    box-shadow: none;
+}
+
+button:hover {
+    background-color: #38323e;
+    border-color: @theme_selected_bg_color;
+}
+
+button:checked,
+button:active {
+    background-color: @theme_selected_bg_color;
+    color: @theme_selected_fg_color;
+    border-color: @theme_selected_bg_color;
+}
+
+button:disabled {
+    background-color: #1a171d;
+    color: #5a575e;
+    border-color: #242028;
+}
+
+/* Popover menus */
+popover,
+menu,
+.menu {
+    background-color: #252229;
+    color: @theme_text_color;
+    border: 1px solid @borders;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+}
+
+menuitem:hover {
+    background-color: @theme_selected_bg_color;
+    color: @theme_selected_fg_color;
+}
+
+/* Notebook tabs */
+notebook {
+    background-color: @theme_bg_color;
+}
+
+notebook tab {
+    background-color: #17151a;
+    color: #a0a0a2;
+    border: 1px solid @borders;
+    border-bottom: none;
+    padding: 6px 12px;
+}
+
+notebook tab:hover {
+    background-color: #252229;
+}
+
+notebook tab:checked,
+notebook tab:active {
+    background-color: @theme_bg_color;
+    color: @theme_fg_color;
+    border-top: 3px solid @theme_selected_bg_color;
+}
+
+/* Scrollbars */
+scrollbar {
+    background-color: transparent;
+}
+
+scrollbar slider {
+    background-color: #38323e;
+    border: 3px solid transparent;
+    border-radius: 8px;
+    min-width: 6px;
+    min-height: 6px;
+    transition: background-color 0.2s ease;
+}
+
+scrollbar slider:hover {
+    background-color: @theme_selected_bg_color;
+}
+
+scrollbar slider:active {
+    background-color: @theme_selected_bg_color;
+}
+
+/* Progress bars */
+progressbar progress {
+    background-color: @theme_selected_bg_color;
+}
+
+progressbar trough {
+    background-color: #252229;
+    border: 1px solid @borders;
+}

@@ -1,0 +1,7 @@
+dev-qt/qtwebengine   vlow-mem.conf
+net-libs/webkit-gtk  vlow-mem.conf
+dev-lang/rust        vlow-mem.conf
+sys-devel/llvm       vlow-mem.conf
+media-libs/embree    vlow-mem.conf
+sys-devel/gcc        low-mem.conf
+net-libs/nodejs      low-mem.conf

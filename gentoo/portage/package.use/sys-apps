@@ -1,0 +1,3 @@
+sys-apps/dbus X
+sys-apps/systemd resolvconf policykit
+sys-apps/busybox -pam static

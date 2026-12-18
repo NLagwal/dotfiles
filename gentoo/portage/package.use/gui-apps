@@ -1,0 +1,2 @@
+gui-apps/swaybg gdk-pixbuf
+gui-apps/waybar backlight mpd mpris network niri upower wifi tray systemd experimental

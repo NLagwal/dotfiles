@@ -1,0 +1,56 @@
+/* wlogout style sheet themed using user_colors.json */
+
+* {
+    background-image: none;
+    box-shadow: none;
+}
+
+window {
+    background-color: rgba(29, 26, 32, 0.85); /* user_colors.json: background */
+}
+
+button {
+    border-radius: 8px;
+    border-color: #d79921; /* user_colors.json: dark_yellow */
+    text-decoration-color: #E6E7E9; /* user_colors.json: text */
+    color: #E6E7E9;
+    background-color: rgba(45, 45, 45, 0.55);
+    border-style: solid;
+    border-width: 2px;
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: 25%;
+    margin: 15px;
+    transition: background-color 0.2s ease-in-out, border-color 0.2s ease-in-out;
+}
+
+button:focus, button:active, button:hover {
+    background-color: #D3273F; /* user_colors.json: accent */
+    border-color: #fbf1c7; /* user_colors.json: light_yellow */
+    color: #fbf1c7;
+    outline-style: none;
+}
+
+#lock {
+    background-image: image(url("/home/lag/.config/wlogout/icons/lock.png"), url("/usr/share/wlogout/icons/lock.png"));
+}
+
+#logout {
+    background-image: image(url("/home/lag/.config/wlogout/icons/logout.png"), url("/usr/share/wlogout/icons/logout.png"));
+}
+
+#suspend {
+    background-image: image(url("/home/lag/.config/wlogout/icons/suspend.png"), url("/usr/share/wlogout/icons/suspend.png"));
+}
+
+#hibernate {
+    background-image: image(url("/home/lag/.config/wlogout/icons/hibernate.png"), url("/usr/share/wlogout/icons/hibernate.png"));
+}
+
+#shutdown {
+    background-image: image(url("/home/lag/.config/wlogout/icons/shutdown.png"), url("/usr/share/wlogout/icons/shutdown.png"));
+}
+
+#reboot {
+    background-image: image(url("/home/lag/.config/wlogout/icons/reboot.png"), url("/usr/share/wlogout/icons/reboot.png"));
+}

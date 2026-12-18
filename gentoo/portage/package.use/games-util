@@ -1,0 +1,4 @@
+games-util/steam-launcher trayicon 
+games-util/legendary  webview
+games-util/mangohud mangoapp mangohudctl mangoplot xnvctrl
+games-util/game-device-udev-rules systemd -elogind

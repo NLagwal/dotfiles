@@ -1,0 +1,9 @@
+* {
+    background:          #1D1A20;
+    background-alt:      #1D1A20;
+    foreground:          #E6E7E9;
+    selected:            #D3273F;
+    selected-foreground: #E6E7E9;
+    active:              #D3273F;
+    urgent:              #D3273F;
+}

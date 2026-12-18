@@ -1,0 +1,4 @@
+dev-python/pyqt6 multimedia qml svg websockets
+dev-python/pillow tiff webp lcms jpeg2k
+dev-python/pyside uitools
+dev-python/matplotlib gtk3

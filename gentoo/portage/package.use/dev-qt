@@ -1,0 +1,3 @@
+dev-qt/qtbase icu libproxy
+dev-qt/qt5compat icu
+dev-qt/qtmultimedia qml

@@ -1,0 +1,126 @@
+[global]
+    ### Display ###
+    monitor = 0
+    follow = none
+
+    ### Geometry ###
+    width = 350
+    height = 200
+    origin = top-right
+    offset = (20, 50)
+    scale = 0
+    notification_limit = 10
+
+    ### Progress bar ###
+    progress_bar = true
+    progress_bar_height = 10
+    progress_bar_frame_width = 1
+    progress_bar_min_width = 150
+    progress_bar_max_width = 300
+    progress_bar_corner_radius = 10
+    progress_bar_corners = all
+
+    ### Icon image ###
+    icon_corner_radius = 10
+    icon_corners = all
+
+    ### Formatting ###
+    indicate_hidden = yes
+    transparency = 5
+    separator_height = 2
+    padding = 15
+    horizontal_padding = 15
+    text_icon_padding = 15
+    frame_width = 3
+    frame_color = "#D3273F"
+    gap_size = 10
+    separator_color = frame
+    sort = yes
+
+    ### Text ###
+    font = BlexMono Nerd Font 17
+    line_height = 0
+    markup = full
+    format = "<span weight='bold'>%s</span>\n%b"
+    alignment = left
+    vertical_alignment = center
+    show_age_threshold = 60
+    ellipsize = middle
+    ignore_newline = no
+    stack_duplicates = true
+    hide_duplicate_count = false
+    show_indicators = yes
+
+    ### Icons ###
+    enable_recursive_icon_lookup = true
+    icon_theme = Adwaita
+    icon_position = left
+    min_icon_size = 32
+    max_icon_size = 128
+
+    ### History ###
+    sticky_history = yes
+    history_length = 20
+
+    ### Misc/Advanced ###
+    dmenu = /usr/bin/dmenu -p dunst:
+    browser = /usr/bin/xdg-open
+    always_run_script = true
+    title = Dunst
+    class = Dunst
+    corner_radius = 12
+    corners = all
+    ignore_dbusclose = false
+
+    ### Mouse ###
+    mouse_left_click = close_current
+    mouse_middle_click = do_action, close_current
+    mouse_right_click = close_all
+
+[urgency_low]
+    # Use Dark Yellow for low urgency frame
+    background = "#1D1A20"
+    foreground = "#E6E7E9"
+    frame_color = "#d79921"
+    timeout = 5
+    default_icon = dialog-information
+
+[urgency_normal]
+    # Use Blue Intense for normal urgency frame
+    background = "#1D1A20"
+    foreground = "#E6E7E9"
+    frame_color = "#0055FF"
+    timeout = 10
+    default_icon = dialog-information
+
+[urgency_critical]
+    # Use Accent (Red) for critical urgency frame and background for maximum impact
+    background = "#D3273F"
+    foreground = "#E6E7E9"
+    frame_color = "#E6E7E9"
+    timeout = 0
+    default_icon = dialog-warning
+
+# --- Custom Rules ---
+
+[spotify]
+    desktop_entry = "spotify"
+    urgency = normal
+    frame_color = "#1DB954"
+
+[volume]
+    appname = "volume"
+    set_stack_tag = "volume"
+    urgency = low
+    timeout = 1
+
+[brightness]
+    appname = "brightness"
+    set_stack_tag = "brightness"
+    urgency = low
+    timeout = 1
+
+[screenshot]
+    appname = "screenshot"
+    urgency = normal
+    frame_color = "#fbf1c7"

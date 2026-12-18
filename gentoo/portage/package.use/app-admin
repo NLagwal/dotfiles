@@ -1,0 +1,4 @@
+app-admin/doas pam persist
+app-admin/keepassxc browser keeshare yubikey
+app-admin/pass dmenu importers
+app-admin/conky color-name-map curl extras imlib intel-backlight iostats mpd nvidia pulseaudio wifi 

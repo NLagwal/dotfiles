@@ -1,0 +1,3 @@
+media-video/mpv jpeg nvenc 
+media-video/pipewire extra ffmpeg gstreamer gsettings sound-server v4l
+media-video/ffmpeg opus x264 x265 sdl
