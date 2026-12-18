@@ -5,6 +5,8 @@ Personal configs for Gentoo Linux (systemd, Wayland + X11).
 ## Layout
 
 - `.zshrc` — zsh config (sources `~/.config/zsh/secrets.zsh`, untracked)
+- `bin/` — helper scripts (`gpu-switch.sh`: NVIDIA ↔ VFIO passthrough switch,
+  root only, hardcoded for the RTX 4070 Mobile at `0000:01:00.0/.1`)
 - `.config/` — app/WM configs: `foot`, `alacritty`, `kitty`, `picom`, `sxhkd`,
   `pipewire/pipewire.conf.d`, `mpd`, `btop`, `dunst`, `environment.d`,
   `gtk-3.0`, `gtk-4.0`, `hypr`, `niri`, `mango`, `mangobar`, `waybar`, `rofi`,
@@ -29,6 +31,7 @@ Symlink the tracked files into place (or use GNU stow):
 ```sh
 ln -sf "$PWD/.zshrc" ~/.zshrc
 cp -a .config/. ~/.config/
+mkdir -p ~/bin && ln -sf "$PWD/bin/"* ~/bin/
 ```
 
 ## Secrets
